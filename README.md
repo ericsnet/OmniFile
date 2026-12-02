@@ -16,6 +16,7 @@ OmniFile is a static web app that can be published on GitHub Pages and opened lo
 - Import a direct file URL when the remote server permits cross-origin browser access (CORS).
 - Convert images between PNG, JPEG, WebP, and PDF.
 - Convert PDF pages to PNG/JPEG (one page per image; multi-page output is bundled into ZIP), or extract PDF text.
+- Convert audio between MP3, WAV, FLAC, OGG Vorbis and M4A, or extract the audio track from an MP4, using FFmpeg WebAssembly.
 - Preview YAML and convert YAML to JSON; convert JSON to YAML, alongside text, Markdown, HTML, CSV/TSV, DOCX, and spreadsheet conversions to supported outputs such as PDF, HTML, TXT, CSV, or JSON.
 - Parse quoted CSV/TSV fields (including delimiters inside quoted values and multiline cells), detect common CSV delimiters, and inspect JSONL/NDJSON records line by line.
 - Render HTML and CSS in isolated sandboxed frames; HTML scripts, forms, external requests, and frame navigation are disabled.
@@ -81,7 +82,8 @@ The local server binds only to `127.0.0.1` (your own computer), not to your publ
 | PDF preview | Browser PDF viewer support required |
 | Text and source preview | TXT, Markdown, JSON/JSONL, YAML, TOML, INI, XML, HTML, CSV/TSV, subtitles, logs, and many programming languages; plain-text preview capped at 2 MB |
 | Audio/video preview | Browser-supported codecs and containers only |
-| MP4 to MP3 | **Not implemented in the web version** |
+| Audio conversion | MP3, WAV, FLAC, OGG Vorbis and M4A (AAC) via FFmpeg WebAssembly; any supported input can target the other formats |
+| MP4 to MP3 | Supported: extracts the first audio track with FFmpeg |
 | Office documents, archives, CAD, 3D, proprietary formats | **No universal support yet**; format-specific libraries or external local tools are needed |
 
 “Universal” is the long-term goal, not a claim that every file type is supported today. PPTX preview extracts slide text but does not render layouts, images, transitions, or animations. Jupyter notebooks show cell source and text outputs without executing code. XML/XSD/XSL files are parsed and formatted as XML. ODT and RTF are processed as text extraction. EPUB extracts XHTML text in spine reading order without rendering page layout. ICS and VCF previews show recognized fields, not a full calendar or address-book application. `.enc` is a generic extension, not one universal encryption format. OmniFile displays a raw hexadecimal/ASCII view of the first 512 bytes and file metadata; it does not decrypt the content. A file extension alone does not guarantee a format can be decoded.
@@ -100,7 +102,7 @@ These controls reduce exposure but are not a formal security boundary or a guara
 
 - Files selected from your device stay in the browser unless you explicitly open a remote URL. This app has no upload endpoint.
 - URL import uses `fetch()`; the remote host must allow cross-origin access. A normal web page URL is not necessarily a direct file URL.
-- jsPDF, PDF.js, Mammoth, SheetJS, JSZip, and Google Fonts can load from external CDNs. Related tools require internet access the first time they are used; conversion will fail if a required CDN is unavailable.
+- jsPDF, PDF.js, Mammoth, SheetJS, JSZip, and Google Fonts can load from external CDNs. The FFmpeg wrapper and worker are served from `vendor/ffmpeg` (about 7 KB); the FFmpeg core (about 31 MB) downloads from jsDelivr on first media conversion. Related tools require internet access the first time they are used; conversion will fail if a required CDN is unavailable.
 - Very large files or images may exceed browser memory limits.
 - This is a browser-based app, not a privileged filesystem browser. The browser requires you to select files and cannot read arbitrary paths from your computer.
 - Running OmniFile locally currently means serving the web interface from your computer. It does **not** yet include a local FFmpeg conversion backend. Advanced conversions such as MP4 → MP3, video transcoding, full Office fidelity, CAD/3D formats, and batch media processing still need additional tools and integration.
@@ -108,7 +110,8 @@ These controls reduce exposure but are not a formal security boundary or a guara
 ## Roadmap
 
 - [ ] Optional local conversion service with explicit format capability checks
-- [ ] FFmpeg-backed audio/video conversion (including MP4 → MP3 when codecs are available)
+- [x] FFmpeg-backed audio conversion (MP3, WAV, FLAC, OGG, M4A) and MP4 audio extraction
+- [ ] Video conversion beyond MP4 audio extraction
 - [ ] Additional document and archive formats
 - [ ] Conversion queue, progress, cancellation, and batch downloads
 - [ ] Tests for format detection and conversion errors
