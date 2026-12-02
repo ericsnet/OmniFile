@@ -13,7 +13,8 @@
     'Every file has':'Cada archivo',
     'a place here.':'tiene su lugar.',
     'Preview files from your device or a URL, and convert common formats without uploading your files to a conversion server.':'Previsualiza archivos de tu dispositivo o desde una URL y convierte formatos habituales sin subirlos a un servidor de conversión.',
-    'Preview images, documents, audio, video, code, presentations, and archives. Convert PDFs, images, text, YAML, and structured data in your browser.':'Previsualiza imágenes, documentos, audio, vídeo, código, presentaciones y archivos comprimidos. Convierte PDF, imágenes, texto, YAML y datos estructurados en el navegador.',
+    'Preview images, documents, audio, video, code, presentations, and archives. Convert PDFs, images, text, YAML, structured data, and MP4/MP3 media in your browser.':'Previsualiza imágenes, documentos, audio, vídeo, código, presentaciones y archivos comprimidos. Convierte PDF, imágenes, texto, YAML, datos estructurados y audio/vídeo MP4/MP3 en tu navegador.',
+    'Preview images, PDFs, audio with animated waveforms and embedded lyrics, DOCX/ODT documents, PPTX presentations, archives, YAML, and source code. Render HTML/CSS and run Python/JavaScript in limited browser sandboxes.':'Previsualiza imágenes, PDF, audio con ondas animadas y letras integradas, documentos DOCX/ODT, presentaciones PPTX, archivos comprimidos, YAML y código fuente. Renderiza HTML/CSS y ejecuta Python/JavaScript en entornos aislados del navegador.',
     'Private by design':'Privacidad por diseño',
     'Browser-powered':'Procesado en el navegador',
     'No account needed':'Sin cuenta',
@@ -211,6 +212,8 @@
     const core = raw.slice(lead.length, raw.length - trail.length);
     if (exact[core]) return lead + exact[core] + trail;
     let m;
+    if ((m = core.match(/^File size: (.*) · MIME type: (.*) · Showing the first 512 bytes$/))) return lead + 'Tamaño del archivo: ' + m[1] + ' · Tipo MIME: ' + (m[2] === 'unknown' ? 'desconocido' : m[2]) + ' · Se muestran los primeros 512 bytes' + trail;
+    if ((m = core.match(/^Unknown MIME type · (.+)$/))) return lead + 'Tipo MIME desconocido · ' + m[1] + trail;
     if ((m = core.match(/^(\d+) file\(s\) added\. Select one to preview or convert\.$/))) return lead + 'Se han añadido ' + m[1] + ' archivo(s). Selecciona uno para previsualizarlo o convertirlo.' + trail;
     if ((m = core.match(/^Added (\d+) file\(s\)\. Select one to preview or convert\.$/))) return lead + 'Se han añadido ' + m[1] + ' archivo(s). Selecciona uno para previsualizarlo o convertirlo.' + trail;
     if ((m = core.match(/^Download page (\d+) as PNG$/))) return lead + 'Descargar página ' + m[1] + ' como PNG' + trail;
