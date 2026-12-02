@@ -492,7 +492,8 @@ self.onmessage=async()=>{
   async function showPreview(file){
     if(!file)return;clearPreview();previewSection.classList.remove('hidden');previewTitle.textContent=file.name;const url=URL.createObjectURL(file);previewUrl=url;
     const e=ext(file),mime=file.type||'';
-    if(e==='enc'){await renderEncryptedFile(file,url);}\n    else if(mime.startsWith('audio/')||/\.(mp3|wav|ogg|oga|opus|m4a|aac|flac|aiff?|mid|midi)$/i.test(file.name)){await renderAudio(file,url);}
+    if(e==='enc'){await renderEncryptedFile(file,url);}
+    else if(mime.startsWith('audio/')||/\.(mp3|wav|ogg|oga|opus|m4a|aac|flac|aiff?|mid|midi)$/i.test(file.name)){await renderAudio(file,url);}
     else if((mime.startsWith('image/')&&e!=='svg'&&mime!=='image/svg+xml')||/\.(png|jpe?g|gif|webp|avif|bmp|ico|tiff?)$/i.test(file.name)){const img=document.createElement('img');img.src=url;img.alt=file.name;img.className='file-preview-image';previewContent.append(img);}
     else if(mime==='application/pdf'||e==='pdf')await renderPdf(file,url);
     else if(e==='html'||e==='htm'){const raw=await file.text();previewHtml(raw);}
