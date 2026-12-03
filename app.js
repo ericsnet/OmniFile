@@ -559,11 +559,11 @@ self.onmessage=async()=>{
     csv:['application/json','application/pdf','text/csv'],
     docx:['text/html','text/plain']
   };
-  const audioMediaExts=/\.(mp3|wav|flac|ogg|oga|opus|m4a|aac|aiff?|alac|wma|ape)$/i;
-  const audioTargets=[['audio/mpeg','MP3 audio (192 kbps)','mp3'],['audio/wav','WAV audio (PCM 16-bit)','wav'],['audio/flac','FLAC audio (lossless)','flac'],['audio/ogg','OGG Vorbis (quality 5)','ogg'],['audio/mp4','M4A audio (AAC 192 kbps)','m4a']];
+  const audioMediaExts=/\.(mp3|wav|flac|ogg|oga|opus|m4a|aac|aiff?|alac|wma|ape|webm|weba)$/i;
+  const audioTargets=[['audio/mpeg','MP3 audio (192 kbps)','mp3'],['audio/wav','WAV audio (PCM 16-bit)','wav'],['audio/flac','FLAC audio (lossless)','flac'],['audio/ogg','OGG Vorbis (quality 5)','ogg'],['audio/mp4','M4A audio (AAC 192 kbps)','m4a'],['audio/webm','WebM audio (Opus 128 kbps)','webm']];
   function conversionChoices(file){
     const e=ext(file),mime=file.type||'';let opts=[];
-    if(e==='mp4')opts=[['audio/mpeg','MP3 audio (extract audio)']];
+    if(e==='mp4')opts=audioTargets.map(([value,label])=>[value,label]);
     else if(audioMediaExts.test(file.name)){opts=audioTargets.filter(([, , source])=>source!==e).map(([value,label])=>[value,label]);if(e==='mp3')opts.push(['video/mp4','MP4 video (static background)']);}
     else if(mime.startsWith('image/')||/\.(png|jpe?g|gif|webp|avif|bmp|svg|tiff?)$/i.test(file.name))opts=[['image/png','PNG image'],['image/jpeg','JPEG image'],['image/webp','WebP image'],['application/pdf','PDF document']];
     else if(mime==='application/pdf'||e==='pdf')opts=[['image/png','PNG images (one per page)'],['image/jpeg','JPEG images (one per page)'],['text/plain','Extract text (.txt)']];
@@ -615,7 +615,7 @@ self.onmessage=async()=>{
   function rowsToCsv(rows){return rows.map(row=>row.map(value=>{const s=String(value??'');return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}).join(',')).join('\r\n');}
   async function convertMedia(file,target){
     if(file.size>150*1024*1024)throw new Error('For browser stability, media files must be 150 MB or smaller.');
-    const ffmpeg=await libs.ffmpeg(),mediaInputExts=['mp3','wav','flac','ogg','oga','opus','m4a','aac','aiff','aif','alac','wma','ape','mp4'],sourceExt=ext(file),inputName='input.'+(mediaInputExts.includes(sourceExt)?sourceExt:'mp3'),audioCodecs={'audio/mpeg':['-c:a','libmp3lame','-b:a','192k'],'audio/wav':['-c:a','pcm_s16le'],'audio/flac':['-c:a','flac','-compression_level','5'],'audio/ogg':['-c:a','libvorbis','-q:a','5'],'audio/mp4':['-c:a','aac','-b:a','192k','-movflags','+faststart']},audioTarget=audioCodecs[target]?({'audio/mpeg':['mp3','audio/mpeg'],'audio/wav':['wav','audio/wav'],'audio/flac':['flac','audio/flac'],'audio/ogg':['ogg','audio/ogg'],'audio/mp4':['m4a','audio/mp4']})[target]:null,outputName='output.'+(audioTarget?audioTarget[0]:'mp4');
+    const ffmpeg=await libs.ffmpeg(),mediaInputExts=['mp3','wav','flac','ogg','oga','opus','m4a','aac','aiff','aif','alac','wma','ape','webm','weba','mp4'],sourceExt=ext(file),inputName='input.'+(mediaInputExts.includes(sourceExt)?sourceExt:'mp3'),audioCodecs={'audio/mpeg':['-c:a','libmp3lame','-b:a','192k'],'audio/wav':['-c:a','pcm_s16le'],'audio/flac':['-c:a','flac','-compression_level','5'],'audio/ogg':['-c:a','libvorbis','-q:a','5'],'audio/mp4':['-c:a','aac','-b:a','192k','-movflags','+faststart'],'audio/webm':['-c:a','libopus','-b:a','128k']},audioTarget=audioCodecs[target]?({'audio/mpeg':['mp3','audio/mpeg'],'audio/wav':['wav','audio/wav'],'audio/flac':['flac','audio/flac'],'audio/ogg':['ogg','audio/ogg'],'audio/mp4':['m4a','audio/mp4'],'audio/webm':['webm','audio/webm']})[target]:null,outputName='output.'+(audioTarget?audioTarget[0]:'mp4');
     setStatus('Preparing media conversion…');
     const progressHandler=({progress})=>{if(Number.isFinite(progress))setStatus('Converting media… '+Math.max(0,Math.min(100,Math.round(progress*100)))+'%');};
     ffmpeg.on('progress',progressHandler);

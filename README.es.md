@@ -16,7 +16,7 @@ OmniFile reúne en una sola web la vista previa de archivos habituales y algunas
 - Importar archivos desde una URL directa si el servidor remoto permite el acceso entre orígenes (CORS).
 - Convertir imágenes entre PNG, JPEG, WebP y PDF.
 - Convertir páginas PDF a PNG/JPEG (una imagen por página; los documentos multipágina se agrupan en ZIP) o extraer su texto.
-- Convertir audio entre MP3, WAV, FLAC, OGG Vorbis y M4A, o extraer la pista de audio de un MP4, con FFmpeg WebAssembly.
+- Convertir audio entre MP3, WAV, FLAC, OGG Vorbis, M4A y WebM (Opus), o extraer la pista de audio de un MP4, con FFmpeg WebAssembly.
 - Previsualizar YAML y convertir YAML a JSON; convertir JSON a YAML, además de texto, Markdown, HTML, CSV/TSV, DOCX y hojas de cálculo a formatos compatibles como PDF, HTML, TXT, CSV o JSON.
 - Interpretar campos CSV/TSV entrecomillados (incluidos delimitadores dentro de comillas y celdas multilínea), detectar delimitadores CSV habituales y validar registros JSONL/NDJSON línea por línea.
 - Renderizar HTML y CSS en marcos aislados: se bloquean los scripts HTML, los formularios, las solicitudes externas y la navegación del marco.
@@ -92,7 +92,7 @@ La interfaz y el selector de idioma son los mismos en Pages y en local. La prefe
 | Vista previa de PDF | Requiere compatibilidad con el visor PDF del navegador |
 | Texto y código fuente | TXT, Markdown, JSON/JSONL, YAML, TOML, INI, XML, HTML, CSV/TSV, subtítulos, logs y numerosos lenguajes; vista previa de texto limitada a 2 MB |
 | Audio y vídeo | Solo contenedores y códecs compatibles con el navegador |
-| Conversión de audio | MP3, WAV, FLAC, OGG Vorbis y M4A (AAC) mediante FFmpeg WebAssembly; cualquier entrada compatible puede convertirse al resto de formatos |
+| Conversión de audio | MP3, WAV, FLAC, OGG Vorbis, M4A (AAC) y WebM (Opus) mediante FFmpeg WebAssembly; cualquier entrada compatible puede convertirse al resto de formatos |
 | MP4 a MP3 | Sí: extrae la primera pista de audio con FFmpeg |
 | Documentos Office, archivos comprimidos, CAD, 3D y formatos propietarios | **Sin compatibilidad universal**; hacen falta bibliotecas específicas o herramientas externas locales |
 
